@@ -1,0 +1,5 @@
+---
+app_image: ghcr.io/jomama-444/devops-ci-app
+app_tag: latest
+app_container_name: devops-ci-app
+app_container_port: 5000

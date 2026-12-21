@@ -1,0 +1,10 @@
+---
+- name: Configure application VM
+  hosts: vm
+  become: true
+  gather_facts: true
+
+  roles:
+    - role: ssh
+    - role: nginx
+    - role: app

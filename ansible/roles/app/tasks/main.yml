@@ -1,0 +1,28 @@
+---
+- name: Ensure Docker service is installed
+  ansible.builtin.package:
+    name: docker.io
+    state: present
+
+- name: Ensure Docker service is started
+  ansible.builtin.service:
+    name: docker
+    state: started
+    enabled: true
+
+- name: Pull application image
+  community.docker.docker_image:
+    name: "{{ app_image }}:{{ app_tag }}"
+    source: pull
+    pull:
+      platform: amd64
+
+- name: Run application container
+  community.docker.docker_container:
+    name: "{{ app_container_name }}"
+    image: "{{ app_image }}:{{ app_tag }}"
+    state: started
+    restart_policy: always
+    recreate: true
+    ports:
+      - "127.0.0.1:{{ app_container_port }}:5000"
