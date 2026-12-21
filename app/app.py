@@ -3,7 +3,7 @@ from flask import Flask, jsonify
 
 app = Flask(__name__)
 
-VERSION = "1.1.0-Ree"
+VERSION = "1.0.0"
 
 
 @app.get("/")

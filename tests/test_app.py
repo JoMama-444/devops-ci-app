@@ -6,7 +6,7 @@ def test_root():
     response = client.get("/")
 
     assert response.status_code == 200
-    assert "1.1.0-Ree" in response.get_data(as_text=True)
+    assert "1.0.0" in response.get_data(as_text=True)
 
 
 def test_health():
